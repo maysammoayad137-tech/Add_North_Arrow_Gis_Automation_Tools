@@ -1,0 +1,17 @@
+# Add North Arrow to ArcGIS Pro Layout
+import arcpy
+
+# اسم المشروع واسم الخريطة والتخطيط
+aprx = arcpy.mp.ArcGISProject("CURRENT")
+layout = aprx.listLayouts()[0]
+
+# إنشاء عنصر إشارة الشمال
+north_arrow = layout.listElements("MAPSURROUND_ELEMENT", "North Arrow")
+
+# إذا ما في إشارة شمال، نضيف وحدة جديدة
+if not north_arrow:
+    mf = layout.listElements("MAPFRAME_ELEMENT")[0]
+    layout.addNorthArrow(map_frame=mf, style_item_path="North Arrow 1", element_name="MyNorthArrow")
+    print("✅ تمت إضافة إشارة الشمال إلى التخطيط")
+else:
+    print("ℹ️ توجد بالفعل إشارة شمال في التخطيط")
